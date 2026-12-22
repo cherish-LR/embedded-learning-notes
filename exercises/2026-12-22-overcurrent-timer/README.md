@@ -8,19 +8,29 @@
 
 ## 编译与运行
 
-在 Visual Studio 的 Developer PowerShell 中，进入本目录并编译归档的 C11 模块。
+### 单独编译 `overcurrent.c`
+
+源码只引用 C 标准头文件 `<stdbool.h>` 和 `<stdint.h>`，无需项目自定义头文件。在 Visual Studio 的 Developer PowerShell 中进入本目录，然后运行。
 
 ```powershell
 cl.exe /nologo /std:c11 /W4 /WX /TC /c overcurrent.c
 ```
 
-这条命令生成目标文件。要复跑原有测试，在保留本地练习文件的前提下，用同一个终端运行下面的命令。把 `C:\path\to\local-practice` 换成原练习目录。命令使用本目录的 `overcurrent.c` 和本地测试驱动生成可执行文件。
+这会生成 `overcurrent.obj`。计时函数没有 `main()`，因此单独链接这个文件无法生成可执行程序。
+
+### 用原测试驱动运行 PC 软件模拟
+
+本地的 `test_overcurrent.c` 提供 `main()`，并使用同目录下的 `overcurrent.h`。这两个文件属于原测试配套，保留在本地。将下面的路径替换为原练习目录，仍从本仓库的练习目录运行命令。
 
 ```powershell
 $practice = 'C:\path\to\local-practice'
-cl.exe /nologo /std:c11 /W4 /WX /TC "/I$practice" /Fe:overcurrent-test.exe overcurrent.c (Join-Path $practice 'test_overcurrent.c')
+$driver = Join-Path $practice 'test_overcurrent.c'
+cl.exe /nologo /std:c11 /W4 /WX /TC "/I$practice" /Fe:overcurrent-test.exe overcurrent.c $driver
+if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 .\overcurrent-test.exe
 ```
+
+运行成功后会看到 `All 3 cases passed.`。仅检出公开仓库时，可以执行上一节的模块编译。
 
 ## 实际测试结果
 
