@@ -14,11 +14,7 @@
 
 ## 编译与运行
 
-在本地原练习目录用 PowerShell 执行下列命令。脚本使用 Visual Studio 的 MSVC 编译练习和测试程序。
-
-```powershell
-.\run_tests.cmd
-```
+克隆仓库后，按[练习 README](../exercises/2026-12-22-overcurrent-timer/README.md)中的命令编译 `overcurrent.c` 与 `test_overcurrent.c`。仓库已包含测试驱动和共享头文件，无需原练习目录里的本地文件。
 
 ## 复跑结果
 
@@ -28,6 +24,8 @@
 | 持续超限正好 100 ms | 返回 `true`，通过 |
 | 中途回落后重新超限 | 从 70 ms 重新计时，169 ms 返回 `false`，170 ms 返回 `true`，通过 |
 
-本地复跑三组测试，共 11 个采样点全部通过。现有实现会在读取失败时清除计时，但三组测试均使用有效采样，读取失败还没有单独的自动测试。这次只复习并复跑已有练习，未修改代码。
+当时复跑了三组测试，共 11 个采样点全部通过。这一轮复习未修改计时逻辑。
+
+后续公开版补上了无效采样后重新计时的测试。用 MSVC 复跑公开版，四组 PC 软件模拟共 14 个采样点全部通过。
 
 [查看 BMS 作品集中的原练习记录](https://github.com/cherish-LR/bms-engineering-portfolio/blob/main/notes/2026-12-22-overcurrent-timer.md)

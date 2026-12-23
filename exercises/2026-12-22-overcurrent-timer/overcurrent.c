@@ -1,13 +1,7 @@
-#include <stdbool.h>
-#include <stdint.h>
+#include "overcurrent.h"
 
 #define OVERCURRENT_LIMIT_MA INT32_C(1000)
 #define OVERCURRENT_DELAY_MS UINT32_C(100)
-
-typedef struct {
-    bool timing;
-    uint32_t start_ms;
-} OvercurrentTimer;
 
 bool overcurrent_update(OvercurrentTimer *timer,
                         uint32_t now_ms,
