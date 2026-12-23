@@ -1,38 +1,21 @@
-# 嵌入式软件学习笔记
+# 嵌入式学习索引
 
-> 一个普通本科生的自救之路  
-> 目标：2026届大厂嵌入式软件实习
+这里记录我学习 C 语言、STM32 和 BMS 的笔记与动手练习。我会记录练习的实现思路、编译运行方法和验证结果。
 
-## 📌 当前进度
+## 精选练习
 
-- **STM32**：已学完 GPIO、中断、定时器、串口、I2C、ADC，正在学 DMA
-- **FreeRTOS**：计划 5 月开始
-- **ESP32 + 云平台**：计划 6 月开始
-- **蓝桥杯**：C++ 软件组参赛（已完赛）
+1. **C 语言过流计时器** · [代码目录](exercises/2026-12-22-overcurrent-timer/) · [当天的复习记录](notes/2026-12-22-c-overcurrent-timer-review.md)
 
-## 📁 笔记索引
+   这是我自己编写的 **PC 软件模拟**练习。公开的 `overcurrent.c` 可以单独编译成目标文件，完整测试目前需要原练习目录里的本地测试驱动和配套头文件。
 
-### STM32 实战记录
-- [编码器接口测速](https://github.com/cherish-LR/embedded-learning-notes/issues/1)
-- [ADC采集电位器电压：分辨率与参考电压理解](链接)
-- [DMA双缓冲区：解决数据覆盖问题](链接)（等你写了再补）
+## 学习索引
 
-### 踩坑合集
-- [串口打印乱码？检查时钟配置和波特率](链接)
-- [待补充]
+| 方向 | 笔记与练习 |
+| --- | --- |
+| C 语言 | [过流计时器练习](exercises/2026-12-22-overcurrent-timer/) · [计时器复习记录](notes/2026-12-22-c-overcurrent-timer-review.md) |
+| STM32 | [多通道 ADC 与 DMA 练习](DMA%20%2BAD%E5%A4%9A%E9%80%9A%E9%81%93/) |
+| BMS | [BMS 学习计划](notes/bms-study-plan.md) |
 
-## 🛠️ 技术栈
-- **语言**：C / C++（蓝桥杯国赛水平,参加过ICPC西安站省赛）
-- **MCU**：STM32F103（标准库）
-- **RTOS**：FreeRTOS（学习中）
-- **工具**：Keil uVision, CubeMX, GitHub
+## BMS 作品集
 
-## 🎯 近期目标
-- [ ] 4月底前学完 DMA
-- [ ] 5月完成 FreeRTOS 项目（多任务环境监测）
-- [ ] 6月转入 ESP32 + 阿里云 IoT
-
-## 📫 关于我
-- 物联网工程 大二
-- 每天更新笔记，欢迎交流
-- GitHub：[[@ahao0905](https://github.com/ahao0905)]
+[BMS 工程作品集](https://github.com/cherish-LR/bms-engineering-portfolio)集中展示 BMS 样机联调、保护验证和可运行的参考示例。
